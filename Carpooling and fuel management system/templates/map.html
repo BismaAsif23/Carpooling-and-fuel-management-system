@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Map - EcoRide{% endblock %}
+
+{% block content %}
+<div class="row fade-in">
+    <div class="col-12 mb-3">
+        <h2>Route Planner</h2>
+    </div>
+    <div class="col-md-4">
+        <div class="card glass-card p-3 mb-3">
+            <div class="mb-3">
+                <label class="form-label">Start Location</label>
+                <input type="text" class="form-control bg-dark text-light border-secondary" id="start-location" placeholder="e.g. City Center">
+                <button class="btn btn-sm btn-outline-info mt-2" onclick="getUserLocation()">Use My Location</button>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">End Location</label>
+                <input type="text" class="form-control bg-dark text-light border-secondary" id="end-location" placeholder="e.g. Airport">
+            </div>
+            <button class="btn btn-primary w-100">Calculate Route</button>
+        </div>
+        <div class="card glass-card p-3" id="route-info" style="display:none;">
+            <h5>Route Info</h5>
+            <p>Distance: <span id="dist-val">--</span> km</p>
+            <p>Est. Fuel: <span id="fuel-val">--</span> L</p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card glass-card p-1">
+            <div id="map" style="height: 500px; border-radius: 10px;"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+<script src="{{ url_for('static', filename='js/gps.js') }}"></script>
+{% endblock %}
